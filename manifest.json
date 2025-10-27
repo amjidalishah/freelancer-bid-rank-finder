@@ -1,0 +1,27 @@
+{
+    "manifest_version": 3,
+    "name": "Freelancer Bid Rank Finder",
+    "version": "1.0",
+    "description": "Automatically numbers bids on Freelancer proposal pages and highlights your bid position",
+    "permissions": [
+        "activeTab"
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "*://www.freelancer.com/projects/*/proposals*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_end"
+        }
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Freelancer Bid Rank Finder"
+    }
+}
